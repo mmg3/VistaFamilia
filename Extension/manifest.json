@@ -1,0 +1,8 @@
+{
+ "manifest_version":3,"name":"Vista Familia · Sitios","version":"2.0",
+ "description":"Historial local de dominios. Abre la extensión para consultar y exportar.",
+ "permissions":["webNavigation","storage","alarms"],
+ "incognito":"not_allowed",
+ "background":{"service_worker":"worker.js"},
+ "action":{"default_popup":"panel.html"}
+}
