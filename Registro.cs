@@ -43,14 +43,14 @@ partial class Vista {
   shortcut.Description="Vista Familia · Registro visible de programas";
   shortcut.Save();
   File.WriteAllText(marker,Application.ExecutablePath);
-  MessageBox.Show("Vista Familia se abrirá al iniciar sesión. Puedes deshabilitarlo en Aplicaciones de inicio de Windows. El informe incluye horarios de sesión y cierres.","Vista Familia");
+
  }
  DateTime login=Logon(),pulse;
  string run=Guid.NewGuid().ToString("N").Substring(0,8);
  readonly int ownPid=Process.GetCurrentProcess().Id;
  HashSet<string> seen=new HashSet<string>();
  static string Stamp(DateTime time){return time.ToString("yyyy-MM-dd HH:mm:ss",System.Globalization.CultureInfo.InvariantCulture);}
- void Record(string what,string kind){
+ void Record(string what,string kind,string title=null){
   if(day!=DateTime.Today){
    LoadData();
    Record(login==DateTime.MinValue?"Desconocida":Stamp(login),"Sesión");
@@ -58,12 +58,13 @@ partial class Vista {
    Event("Continúa ejecución anterior");
   }
   var row=new[]{Stamp(DateTime.Now),what,kind,run};
+  if(title!=null)row=row.Concat(new[]{title}).ToArray();
   File.AppendAllText(file,string.Join("\t",row)+Environment.NewLine);
-  list.Items.Insert(0,new ListViewItem(row));
+  list.Items.Insert(0,new ListViewItem(Display(string.Join("\t",row))));
  }
  void Event(string kind){Record("Vista Familia",kind);}
  static string Previous(string[] rows,string session){
-  var last=rows.Reverse().Select(r=>r.Split('\t')).FirstOrDefault(r=>r.Length==4);
+  var last=rows.Reverse().Select(r=>r.Split('\t')).FirstOrDefault(r=>r.Length>=4);
   if(last==null)return "Sin antecedente";
   var prior=rows.Reverse().Select(r=>r.Split('\t')).FirstOrDefault(r=>r.Length==4 && r[3]==last[3] && r[2]=="Sesión");
   string scope=prior==null||session=="Desconocida"||prior[1]=="Desconocida"?"Sesión incierta":prior[1]==session?"Misma sesión":"Otra sesión";

@@ -11,9 +11,9 @@ using System.Web.Script.Serialization;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-[assembly:System.Reflection.AssemblyVersion("3.2.0.0")]
+[assembly:System.Reflection.AssemblyVersion("3.3.0.0")]
 partial class Vista {
- static readonly Version CurrentVersion=new Version("3.2.0");
+ static readonly Version CurrentVersion=new Version("3.3.0");
  static bool VerifyUpdate(string tag,byte[] data,byte[] signature){
   using(var rsa=RSA.Create())
   using(var reader=new StreamReader(typeof(Vista).Assembly.GetManifestResourceStream("VistaFamilia.Actualizaciones.xml"))){

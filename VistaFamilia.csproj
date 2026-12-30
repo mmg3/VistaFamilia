@@ -19,7 +19,7 @@
   <Reference Include="Microsoft.CSharp"/><Reference Include="System.Management"/>
   <Reference Include="System.IO.Compression"/><Reference Include="System.IO.Compression.FileSystem"/><Reference Include="System.Web.Extensions"/>
   <EmbeddedResource Include="Actualizaciones.xml"><LogicalName>VistaFamilia.Actualizaciones.xml</LogicalName></EmbeddedResource>
-  <Compile Include="Actualizar.cs"/><Compile Include="Vista.cs"/><Compile Include="Familia.cs"/><Compile Include="Registro.cs"/><Compile Include="Ajustes.cs"/>
+  <Reference Include="System.Net.Http"/><Compile Include="Bandeja.cs"/><Compile Include="Titulos.cs"/><Compile Include="Actualizar.cs"/><Compile Include="Vista.cs"/><Compile Include="Familia.cs"/><Compile Include="Registro.cs"/><Compile Include="Ajustes.cs"/>
   <None Include="Tests.cs"/>
   <Content Include="Guia.txt;Extension\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
  </ItemGroup>
