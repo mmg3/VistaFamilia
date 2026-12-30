@@ -84,7 +84,7 @@ partial class Vista : Form {
   SystemEvents.SessionSwitch+=Session;
   FormClosed+=delegate(object sender,FormClosedEventArgs e){SystemEvents.SessionSwitch-=Session;timer.Dispose();try{Event(e.CloseReason==CloseReason.WindowsShutDown?"Cierre por Windows":e.CloseReason==CloseReason.UserClosing?"Cierre normal":"Cierre del proceso");}catch(IOException){}catch(UnauthorizedAccessException){}};
   timer.Tick+=delegate{Safe(Check);Deliver();};
-  Status();Safe(BeginLog);if(active)timer.Start();Shown+=delegate{try{if(!File.Exists(marker) && !System.Diagnostics.Debugger.IsAttached)Startup();}catch{MessageBox.Show("No se pudo configurar el inicio automático. Revisa la guía.");}Deliver();};
+  Status();Safe(BeginLog);if(active)timer.Start();Shown+=delegate{try{if((!File.Exists(marker) || (File.Exists(link) && File.ReadAllText(marker)!=Application.ExecutablePath)) && !System.Diagnostics.Debugger.IsAttached)Startup();}catch{MessageBox.Show("No se pudo configurar el inicio automático. Revisa la guía.");}Deliver();CheckUpdates(false);};
  }
  [STAThread] static void Main(){
   using(var mutex=new System.Threading.Mutex(false,"Local\\VistaFamiliaMonitor")){
@@ -93,5 +93,6 @@ partial class Vista : Form {
   }
  }
 }
+
 
 

@@ -20,6 +20,7 @@ partial class Vista {
      b.Click+=delegate{try{action();}catch(Exception){MessageBox.Show("No se pudo completar el cambio. Comprueba los permisos y las aplicaciones instaladas.");}};
      panel.Controls.Add(b);
     };
+    button("Buscar actualizaciones",()=>{dialog.Close();CheckUpdates(true);});
     button(File.Exists(key)?"Cambiar contraseña familiar":"Crear contraseña familiar",()=>{if(Setup())dialog.Close();});
     if(File.Exists(key))button("Quitar contraseña",()=>{
      if(MessageBox.Show("¿Permitir cierre, pausa y cambios sin contraseña?","Configuración",MessageBoxButtons.YesNo)==DialogResult.Yes){File.Delete(key);dialog.Close();}
@@ -56,4 +57,5 @@ partial class Vista {
   }catch{MessageBox.Show("No se pudo abrir la configuración.");}
  }
 }
+
 

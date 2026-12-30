@@ -38,3 +38,9 @@ msbuild VistaFamilia.sln /p:Configuration=Release
 ~~~
 
 Distribuye el ejecutable, Guia.txt y la carpeta Extension de bin/Release. Las pruebas de clasificación y de resumen están en [Tests.cs](Tests.cs).
+
+## Actualizaciones desde GitHub
+
+Desde la versión 3.2.0, al abrir el programa se consulta el último release público. También puedes hacerlo desde Configuración. La descarga se verifica antes de pedir confirmación para instalar y reiniciar. Usa una carpeta con permisos de escritura y conserva el nombre VistaFamilia.exe. Recarga la extensión en el navegador tras una actualización. La carpeta update- guarda la copia anterior.
+
+Para publicar, incrementa la versión en Actualizar.cs y crea la etiqueta vX.Y.Z. Adjunta VistaFamilia.zip y VistaFamilia.zip.sig. La firma RSA PKCS#1 SHA-256 cubre la etiqueta ASCII, un salto de línea LF y los bytes del ZIP. El repositorio contiene únicamente la clave pública. Sin firma válida se conserva la instalación existente.
