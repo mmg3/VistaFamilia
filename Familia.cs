@@ -29,7 +29,7 @@ partial class Vista {
  }
  static bool Allow(){
   try{
-   if(!File.Exists(key))return false;
+   if(!File.Exists(key))return true;
    var pass=Ask("Contraseña familiar",true);
    if(pass==null)return false;
    var data=File.ReadAllBytes(key);
@@ -40,7 +40,7 @@ partial class Vista {
  }
  static bool Setup(){
   Directory.CreateDirectory(dir);
-  if(File.Exists(key))return true;
+  
   var pass=Ask("Crea una contraseña familiar de al menos 10 caracteres",true);
   if(pass==null)return false;
   if(pass.Length<10||pass!=Ask("Repite la contraseña",true)){MessageBox.Show("Clave corta o diferente. Vuelve a abrir el programa.");return false;}
@@ -93,7 +93,7 @@ partial class Vista {
   finally{busy=false;}
  }
  void Configure(){
-  if(busy||!Allow())return;
+  if(busy){MessageBox.Show("Espera a que termine el envío.");return;}
   try{
    if(File.Exists(tg)){
     if(MessageBox.Show("¿Desactivar Telegram y eliminar la configuración?","Telegram",MessageBoxButtons.YesNo)==DialogResult.Yes){

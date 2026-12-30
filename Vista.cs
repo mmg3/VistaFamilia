@@ -68,9 +68,9 @@ partial class Vista : Form {
   var clear=new Button {Text="Borrar historial",AutoSize=true};
   var help=new Button {Text="Guía",AutoSize=true};
   bar.Controls.AddRange(new Control[]{pause,clear,help});
-  var telegram=new Button{Text="Telegram",AutoSize=true};
+  var telegram=new Button{Text="Configuración",AutoSize=true};
   var report=new Button{Text="Exportar TXT",AutoSize=true};
-  telegram.Click+=delegate{Configure();};
+  telegram.Click+=delegate{SettingsPanel();};
   report.Click+=delegate{Export();};
   delivery.Text="Telegram desactivado · Solo registro local";
   Controls.Add(delivery);
@@ -84,12 +84,12 @@ partial class Vista : Form {
   SystemEvents.SessionSwitch+=Session;
   FormClosed+=delegate(object sender,FormClosedEventArgs e){SystemEvents.SessionSwitch-=Session;timer.Dispose();try{Event(e.CloseReason==CloseReason.WindowsShutDown?"Cierre por Windows":e.CloseReason==CloseReason.UserClosing?"Cierre normal":"Cierre del proceso");}catch(IOException){}catch(UnauthorizedAccessException){}};
   timer.Tick+=delegate{Safe(Check);Deliver();};
-  Status();Safe(BeginLog);if(active)timer.Start();Shown+=delegate{try{Startup();}catch{MessageBox.Show("No se pudo configurar el inicio automático. Revisa la guía.");}Deliver();};
+  Status();Safe(BeginLog);if(active)timer.Start();Shown+=delegate{try{if(!File.Exists(marker) && !System.Diagnostics.Debugger.IsAttached)Startup();}catch{MessageBox.Show("No se pudo configurar el inicio automático. Revisa la guía.");}Deliver();};
  }
  [STAThread] static void Main(){
   using(var mutex=new System.Threading.Mutex(false,"Local\\VistaFamiliaMonitor")){
    try{if(!mutex.WaitOne(0)){MessageBox.Show("Vista Familia ya está abierto.");return;}
-   }catch(System.Threading.AbandonedMutexException){} Application.EnableVisualStyles();if(Setup())Application.Run(new Vista());
+   }catch(System.Threading.AbandonedMutexException){} Application.EnableVisualStyles();Directory.CreateDirectory(dir);Application.Run(new Vista());
   }
  }
 }

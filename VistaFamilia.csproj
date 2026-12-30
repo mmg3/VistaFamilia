@@ -1,0 +1,25 @@
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <Import Project="$(MSBuildToolsPath)\Microsoft.Common.props" Condition="Exists('$(MSBuildToolsPath)\Microsoft.Common.props')" />
+ <PropertyGroup>
+  <Configuration Condition="'$(Configuration)'==''">Debug</Configuration>
+  <Platform Condition="'$(Platform)'==''">AnyCPU</Platform>
+  <ProjectGuid>{D6801724-AD29-48AB-A444-27EDC1E27355}</ProjectGuid>
+  <OutputType>WinExe</OutputType>
+  <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+  <RootNamespace>VistaFamilia</RootNamespace>
+  <AssemblyName>VistaFamilia</AssemblyName>
+  <OutputPath>bin\$(Configuration)\</OutputPath>
+  <DebugSymbols Condition="'$(Configuration)'=='Debug'">true</DebugSymbols>
+  <DefineConstants Condition="'$(Configuration)'=='Debug'">DEBUG;TRACE</DefineConstants>
+  <Optimize Condition="'$(Configuration)'=='Release'">true</Optimize>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="System"/><Reference Include="System.Core"/><Reference Include="System.Drawing"/>
+  <Reference Include="System.Windows.Forms"/><Reference Include="System.Security"/>
+  <Reference Include="Microsoft.CSharp"/><Reference Include="System.Management"/>
+  <Compile Include="Vista.cs"/><Compile Include="Familia.cs"/><Compile Include="Registro.cs"/><Compile Include="Ajustes.cs"/>
+  <None Include="Tests.cs"/>
+  <Content Include="Guia.txt;Extension\**\*"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content>
+ </ItemGroup>
+ <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>
